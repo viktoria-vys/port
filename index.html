@@ -1,0 +1,787 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Виктория Высоцкaя. Продуктовый и UI/UX дизайнер</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="380365b4-a76d-80ee-9b8c-dfd297d8c1aa" class="page sans"><header><h1 class="page-title" dir="auto">Виктория Высоцкaя. <mark class="highlight-default">Продуктовый и UI/UX дизайнер</mark></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8187-8638-cc479d553767" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d8-8361-d534d4163952" style="width:16.666666666666664%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81ca-aa13-db05d0bd8872" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A4%D0%9E%D0%A2%D0%9A%D0%90_4.png"><img style="width:1001px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A4%D0%9E%D0%A2%D0%9A%D0%90_4.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-819d-8b0f-e7767818b470" style="width:62.5%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8196-9b4b-dd53cc38963a" class="">Создаю <mark class="highlight-blue_background"><strong>понятные и эффективные интерфейсы</strong></mark>. Учитываю <mark class="highlight-default"><mark class="highlight-yellow_background"><strong>бизнес-цели</strong></mark></mark>, <mark class="highlight-teal_background"><strong>технические ограничения</strong></mark> и <mark class="highlight-pink_background"><strong>потребности пользователей</strong></mark>. Люблю разбираться в <mark class="highlight-default_background">сложных сценариях</mark><mark class="highlight-default"><mark class="highlight-default_background">. </mark></mark>Работаю в тесной связке с командой</p></div><div style="display:contents" dir="auto"><p id="382365b4-a76d-80c9-8ddf-f511f6eabcb6" class=""> <a href="https://t.me/victoria_ketskalo">Telegram</a> • <a href="mailto:viktoriaketskalo@gmail.com">E-mail</a> • <a href="tel:+79118200031">+79118200031</a> • <mark class="highlight-gray">г. Казань</mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817d-b31e-d66f9e936a0a" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81ff-8c0d-c8af54010dae" style="width:20.83333333333335%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-819d-a838-dc66b54eb4bf" class="">
+</p></div><div style="display:contents" dir="auto"><p id="382365b4-a76d-8005-97bf-c2e9422a8409" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8191-a6dd-c5ebc0317768" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="380365b4-a76d-81a9-844c-c83d3ced1e13" class="">Проекты</h1></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81e4-89bc-d93b9830c9f5" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8174-939c-e3d03f73cf4b" style="width:37.5%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-816b-a1ff-db471976be0c" class=""><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%9A%D0%BE%D0%BD%D1%82%D1%83%D1%80%D0%B0%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D0%B9%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D1%83%20%D1%81%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%B3%D0%B0%D0%BC%D0%B8%20383365b4a76d80b5a56add4e7552c11a.html">Тестовое для Контура: организовать встречу с коллегами легко и удобно для всех</a></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81cd-a3a5-db261724e260" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81de-a09a-d322c93dbcc9" class=""><mark class="highlight-default"><mark class="highlight-yellow_background">👁  </mark></mark><mark class="highlight-yellow_background"><a href="https://www.loom.com/share/45417973831b420ab0fe7976c51a10bf?sid=af219bb0-81d6-4580-87a9-9a50b417f296">Видео-презентация →</a></mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818a-a486-fa5a46ec0d50" class=""><mark class="highlight-default"><mark class="highlight-orange_background">💥  </mark></mark><mark class="highlight-orange_background"><a href="https://www.figma.com/design/A78efmbRkpsX18BagMaEkx/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B4%D0%BB%D1%8F-%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%D0%B0.-%D0%9A%D0%B5%D0%B9%D1%81?node-id=0-1&amp;t=mJQx85pCpSo17CUa-1">Фигма-файл →</a></mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8105-bc74-efb3c0e53653" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8110-b8f0-f96091ebd90b" class=""><mark class="highlight-gray">Год:</mark> 2025</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-810c-9e9f-d9726694c40f" class=""><mark class="highlight-gray">Роль:</mark> Продуктовый дизайнер</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8181-848e-df31032b2c8f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8104-af99-ca1fb12b827c" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-811a-99ea-f9d371a5a573" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="383365b4-a76d-8059-8996-e5daacb75ef5" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9A%D0%BE%D0%BD%D1%82%D1%83%D1%80_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:5412px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9A%D0%BE%D0%BD%D1%82%D1%83%D1%80_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ee-aa45-e4f3b98e06d4"/></div><div style="display:contents" dir="auto"><div id="383365b4-a76d-80f2-8044-e32f030d01e3" class="column-list"><div style="display:contents" dir="auto"><div id="383365b4-a76d-80d9-8022-f60d74c94211" style="width:37.5%" class="column"><div style="display:contents" dir="auto"><h3 id="383365b4-a76d-803a-87c9-d0b22bcad8e7" class=""><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%BA%20%D1%81%D0%BD%D1%8F%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8%20%D0%B7%D0%B0%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5%D0%B9%20%20380365b4a76d8105a123e58541aeab7e.html">Тестовое для Т-Банка: как снять деньги за границей — без стресса, с понятными решениями</a></h3></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80fe-a54c-fb5e0ddd2205" class="">
+</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8055-b881-e6c580271779" class=""><mark class="highlight-default"><mark class="highlight-yellow_background">👁  </mark></mark><mark class="highlight-default"><mark class="highlight-yellow_background"><a href="https://www.loom.com/share/89611aae169f42a2909ffe5a4d5bd51e?sid=28208fbe-eb86-4c8b-bc03-9f1aa22a8e4b">Видео-презентация →</a></mark></mark></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-805e-ba9c-fba1e59924c8" class=""><mark class="highlight-default"><mark class="highlight-orange_background">💥  </mark></mark><mark class="highlight-default"><mark class="highlight-orange_background"><a href="https://www.figma.com/design/A78efmbRkpsX18BagMaEkx/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B4%D0%BB%D1%8F-%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%D0%B0.-%D0%9A%D0%B5%D0%B9%D1%81?node-id=0-1&amp;t=mJQx85pCpSo17CUa-1">Фигма-файл →</a></mark></mark></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8027-aac8-c6a53a1f8997" class="">
+</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80e4-974b-c59942645384" class=""><mark class="highlight-gray">Год:</mark> 2025</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-808d-b1c3-cd68da399cb8" class=""><mark class="highlight-gray">Роль:</mark> Продуктовый дизайнер</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80ce-bfeb-ce2217a639ad" class="">
+</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-806f-abcb-fd794b9cba38" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="383365b4-a76d-808e-9bf7-f7acec1a5cd8" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="383365b4-a76d-803d-9895-fe20806d483b" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A2-%D0%B1%D0%B0%D0%BD%D0%BA_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:2706px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A2-%D0%B1%D0%B0%D0%BD%D0%BA_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="383365b4-a76d-80ac-825d-d65ffa5cf190"/></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-819d-b8d0-fd8fe1e91d9b" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81f2-812a-c7666952094c" style="width:37.5%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8108-aba0-f05d73faf3fc" class=""><mark class="highlight-default"><mark class="highlight-default_background"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Ускорение создания вакансии с повышением удовлетворенности пользователя (CSI) и понижением стоимости привлечения клиентов (CAC)</a></mark></mark></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8119-9853-ec1dcb52fd2d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8149-abc7-f0f45cf78202" class=""><mark class="highlight-gray">Год:</mark> 2024</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81c4-b073-c17ce2a48378" class=""><mark class="highlight-gray">Роль:</mark> Продуктовый дизайнер</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812e-8bc3-faf63afcda49" class=""><mark class="highlight-gray">Место работы:</mark> <mark class="highlight-default">DLE TECH</mark></p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-810d-9432-c61fcd682a42" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-810c-87c6-ed7314bd181e" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/uBest_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:696.2413330078125px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/uBest_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8128-95b4-d2c809a17c28"/></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-816b-8623-fbf81346e6a0" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-819d-a098-d71c8a55aee2" style="width:37.5%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8114-8387-d9629ca4ef0d" class=""><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20380365b4a76d811e9899cfc5852f724b.html">Структурирование дизайна: создание <br/>дизайн-системы</a></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8105-8166-d78363926161" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8124-955c-db3f35dda73a" class=""><mark class="highlight-gray">Год:</mark> 2024</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d5-b5d4-f702f394a8c2" class=""><mark class="highlight-gray">Роль:</mark> Дизайнер дизайн-систем</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81cc-aa0d-f1c3931c7e99" class=""><mark class="highlight-gray">Место работы:</mark> <mark class="highlight-default">DLE TECH</mark></p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8191-990f-fecfb8e24cc5" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8195-ab95-ef56f49cb7e6" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%B4%D0%B8%D0%B7_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:694.357666015625px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%B4%D0%B8%D0%B7_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="383365b4-a76d-8089-be5d-eb5f97fbc619"/></div><div style="display:contents" dir="auto"><div id="383365b4-a76d-803d-a468-d924bc5d5b01" class="column-list"><div style="display:contents" dir="auto"><div id="383365b4-a76d-80bd-9a18-cf33e602867a" style="width:37.5%" class="column"><div style="display:contents" dir="auto"><h3 id="383365b4-a76d-8074-ad1f-ea71035fa016" class=""><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%20%D0%BE%D1%82%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D0%B8%20%D0%B4%D0%BE%20%20f6d25b776d5c42e2a9f5e6fb2dcada09.html">Создание приложения для знакомств: от концепции до передачи в разработку</a></h3></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-808b-9d83-f0825c63a200" class="">
+</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8073-85ed-cd3033270414" class=""><mark class="highlight-gray">Год:</mark> 2023</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8023-a53e-e3b0b5115114" class=""><mark class="highlight-gray">Роль:</mark> Продуктовый дизайнер</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-808a-b553-c6a6e57e38ed" class=""><mark class="highlight-gray">Место работы:</mark> <mark class="highlight-default">DLE TECH</mark></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80ea-94fe-dd7c72ca5482" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="383365b4-a76d-80ef-b833-e8f205068b9b" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="383365b4-a76d-8003-8bf2-cef6a89148ec" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/radar_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:851.232666015625px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/radar_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8115-90d6-de0c010390e5"/></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81ac-8f62-dce009037a7f" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-813b-95a2-c957d26f7871" style="width:37.5%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8171-9ea5-e86df061df8c" class=""><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%84%D0%BB%D0%BE%D1%83%20%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20%D0%BE%20380365b4a76d81a8b097cc8d8fb05644.html">Проектирование флоу админа для билетного сервиса: от анализа 150-страничного ТЗ до готовых варфреймов</a></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b4-beac-cb90dfc34f95" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f5-9802-c81c229d9300" class=""><mark class="highlight-gray">Год:</mark> 2022</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8177-b8e0-d9711ad7f87b" class=""><mark class="highlight-gray">Роль:</mark> UX дизайнер</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8171-9ec1-fdcaa5ea4e54" class=""><mark class="highlight-gray">Место работы:</mark> <mark class="highlight-default">Purrweb</mark></p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8122-82c7-c5bd4ac6e02b" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-812e-aa1c-d86807fb1326" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/vesna_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:851.232666015625px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/vesna_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ab-a08a-d279d98caad9"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ae-bac6-c776b7ad88ba" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="380365b4-a76d-814e-8eb7-c79fdae9bc26" class=""><strong>Опыт работы </strong><mark class="highlight-gray">4 года 11 месяцев</mark></h1></div><div style="display:contents" dir="auto"><p id="381365b4-a76d-80f6-b231-f9642e7c3b7d" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8037-b3e3-f74442c6f0a4" class=""><mark class="highlight-default">Подружка</mark><mark class="highlight-gray"> 8 месяцев</mark></h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-80e4-8402-d4fd3780583a" class=""><mark class="highlight-gray">Сеть магазинов косметики, парфюмерии и товаров для ухода</mark></p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8045-9b7b-c729ec347dba" class="">UI/UX  дизайнер</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-80d2-ab78-c85443b146d7" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8057-a433-c8c1bb2ff35b" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8045-a2cd-f85f5a2ed8e2" class=""><mark class="highlight-gray">октябрь 2025 → настоящее время</mark></p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8003-be0b-d8b719bfa4fd" style="width:54.166666666666664%" class="column"><div style="display:contents" dir="auto"><p id="381365b4-a76d-806e-b345-ef0e76d208d6" class=""><strong>Обязанности</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80c2-98cb-d173c0be6483" class="bulleted-list"><li style="list-style-type:disc">Редизайн существующих флоу, проектирование нового функционала</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-8040-b7c3-ed24784235ad" class="bulleted-list"><li style="list-style-type:disc">Презентация и защита дизайн-решений перед командой</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80c1-af57-c6f87eae7393" class="bulleted-list"><li style="list-style-type:disc">Взаимодействие с тестировщиками и разработчиками для контроля за внедрением функционала</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-8076-9793-d5f15d40e2ec" class="bulleted-list"><li style="list-style-type:disc">Анализ фидбека от пользователей</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80e7-aede-c725f3a405e6" class="bulleted-list"><li style="list-style-type:disc">Взаимодействие с аналитиком</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-807a-988f-e248ab1fd22f" class="bulleted-list"><li style="list-style-type:disc">Проведение интервью и UX-тестов</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80e5-ae59-fc80cd9db643" class="bulleted-list"><li style="list-style-type:disc">Поддержка и обновление библиотеки компонентов</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="381365b4-a76d-80ea-94d4-d5d1192d0632" class=""><mark class="highlight-default_background"><strong>Внутреннее приложение для продавцов</strong></mark><div class="indented"><div style="display:contents" dir="auto"><p id="381365b4-a76d-80e4-9c94-d1746d59749a" class=""><mark class="highlight-blue">ℹ️  Данные находятся под НДА, на собеседовании могу рассказать и показать подробнее</mark></p></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80c0-881c-e20e5f9ae400" class="bulleted-list"><li style="list-style-type:disc"><strong>Редизайн сценариев</strong><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80b0-8512-d7f028bfbc84" class="bulleted-list"><li style="list-style-type:circle">Прием заказов и возврат от курьеров</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80bb-95cb-db07d0d57fcc" class="bulleted-list"><li style="list-style-type:circle">Работа с поставкой</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80d4-be0f-f1262dc61660" class="bulleted-list"><li style="list-style-type:circle">Заказы клиентов</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-80f5-8fbe-d05324e12844" class="bulleted-list"><li style="list-style-type:disc"><strong>Новые сценарии</strong><div style="display:contents" dir="auto"><ul id="381365b4-a76d-809c-abda-c3219b09797b" class="bulleted-list"><li style="list-style-type:circle">Допечать ценников</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-8060-b902-ca9f53261356" class="bulleted-list"><li style="list-style-type:circle">Замена ценников</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-8067-bf2c-f193955747fd" class="bulleted-list"><li style="list-style-type:circle">Локальная инвентаризация</li></ul></div></li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="381365b4-a76d-80a6-9dcd-d32d69f821b7" class=""><strong>Приложение и сайт B2C</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="381365b4-a76d-8077-b635-cfaeb91bbf32" class="bulleted-list"><li style="list-style-type:disc">Спроектировала редизайн страницы карточки товара</li></ul></div><div style="display:contents" dir="auto"><ul id="381365b4-a76d-801c-b9be-f85e195b8787" class="bulleted-list"><li style="list-style-type:disc">Спроектировала UX-решение для снижения количества неоплаченных заказов и повышения конверсии в оплату</li></ul></div></div></p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-80de-abc1-dc965255ddde" style="width:24.999999999999993%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-808e-9f10-e95daf796261" class=""><strong>Команда</strong></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80ba-ad1f-c5eb9a87ac2a" class="">2 UI/UX дизайнера</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8068-8455-d5a872ed0e62" class="">Дизайн лид </p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8026-b705-cd55b1d04482" class="">Продуктовые менеджеры </p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80e2-8b49-de0b2c9fcd74" class="">Frontend разработчики</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-805e-9f82-dbcea0d49029" class="">Backend разработчики</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8003-8bb8-e62170a1eb9a" class="">Тестировщики</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-806c-92c0-c555326633e0" class="">Аналитик</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8022-843a-e5a92f0e7223" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8045-9962-f2c1acca5532"/></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-810f-a826-c0a2f29e5f98" class=""><mark class="highlight-default">DLE TECH </mark><mark class="highlight-gray">2 года, 4 месяца</mark></h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818f-a682-dea946af1a1b" class=""><mark class="highlight-gray">Студия дизайна и разработки</mark></p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8151-8bb8-ffa6e7e41b8a" class="">UI/UX и продуктовый дизайнер</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-814f-998c-c685cc845162" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8114-ac6b-ee11f101eac7" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8139-b5e8-d25fa256b68d" class=""><mark class="highlight-gray">март 2023 → июнь 2025</mark></p></div><div style="display:contents" dir="auto"><p id="381365b4-a76d-8069-b899-d8249b8006b7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815f-8af1-f5d950f6dc33" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81cd-8402-d9f2381c9cc3" style="width:54.166666666666664%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-817f-831c-d14987814be7" class=""><mark class="highlight-blue_background"><strong>Проект uBest — HR сервис для подбора сотрудников с помощью AI</strong></mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f8-a165-ea53141f2cfa" class=""><strong>Редизайн веб-сервиса:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81c4-bb01-ce1fa5b7b9f8" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-purple"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20380365b4a76d811e9899cfc5852f724b.html">Процесс создания вакансии</a></mark></li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81cd-b349-de2b82740360" class="bulleted-list"><li style="list-style-type:disc">Страница информации о компании</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81d4-9f22-de8ea6a2eb8c" class="bulleted-list"><li style="list-style-type:disc">Страница о кандидате и карточка кандидата</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b3-9f2d-f92a1a55b613" class="bulleted-list"><li style="list-style-type:disc">Страница тарифов подписки</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81fb-b15b-c4ee8c586b2f" class="bulleted-list"><li style="list-style-type:disc">Общий визуальный редизайн</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d7-97fd-f7101a791c3c" class=""><strong>Новые функции в веб-сервисе:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b4-82d0-d49a4112625a" class="bulleted-list"><li style="list-style-type:disc">Скрининговые вопросы с видеоответами от соискателей</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b5-a83b-ce2bbceaa34a" class="bulleted-list"><li style="list-style-type:disc">Встроенный чат для оперативного общения</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-818d-bb83-e1cb22236469" class="bulleted-list"><li style="list-style-type:disc">Возможность загружать CV кандидатов с автоматической оценкой от AI</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b6-a186-d27a0cb07a05" class=""><strong>Дизайн-система:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8141-8187-ec6b12f3440a" class="bulleted-list"><li style="list-style-type:disc">Устранила хаос и создала <mark class="highlight-purple"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20380365b4a76d811e9899cfc5852f724b.html">дизайн-систему</a></mark></li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8102-bc82-d006fbb568c6" class="bulleted-list"><li style="list-style-type:disc">Упорядочила цвета, типографику, отступы и компоненты</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8128-8531-d8e5216708de" class="bulleted-list"><li style="list-style-type:disc">Разработала базовую и семантическую палитры</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-810c-8c30-cdbdcdfd9856" class="bulleted-list"><li style="list-style-type:disc">Создала и описала систему токенов</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81d1-9af3-f65bb4e3b391" class="bulleted-list"><li style="list-style-type:disc">Создала компоненты и написала спецификации</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812b-b33d-c942e091cff9" class=""><strong>Исследования:</strong> провела интервью и юзабилити-тестирования</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ca-9beb-d473bbac9484" class=""><strong>Дизайн-ревью:</strong> <mark class="highlight-purple"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20380365b4a76d8172be10f5bef8932449.html">выстроила процесс</a></mark> и проводила ревью</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-810a-a15f-f92e8d9ec133" style="width:25.000000000000057%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81fa-8290-c0f637095e21" class=""><strong>Команда</strong></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8017-a415-ee8cf86fc950" class="">Продуктовый дизайнер</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8033-be2c-dd34daf71019" class="">Менеджер продукта</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80d7-a0a1-ec340d6ce9e2" class="">3 frontend разработчика</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8027-9a51-cce24f127758" class="">3 backend разработчика</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80fb-a542-fbad6fd12dd7" class="">Тестировщик</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81a8-8ffc-f2950db5a4f1" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81a2-8761-f0d2596b31c7" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-819e-b9a0-dba251facadd" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8161-8a82-c158d923b1f2" class=""> </p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d3-aa39-c79b92558e71" style="width:54.166666666666664%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f6-8f66-e3ed61e317a0" class=""><mark class="highlight-blue_background"><strong>Проект Radar — приложение для знакомств</strong></mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b5-8bca-d51a5a2dc485" class=""><strong>Разработка приложения с нуля:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81f6-84d2-f0c37b3f2f19" class="bulleted-list"><li style="list-style-type:disc">Проработала концепцию и два варианта продукта</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-817b-b0d1-f241d8521049" class="bulleted-list"><li style="list-style-type:disc">Довела проект <strong>от идеи до передачи в разработку</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b0-8926-c45accc97c18" class="bulleted-list"><li style="list-style-type:disc">Изучила конкурентов, выделила ключевые UX-паттерны</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81d3-9982-e29cea4aac63" class="bulleted-list"><li style="list-style-type:disc">Создала варфреймы, макеты и интерактивные прототипы</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81dd-8da8-e4dbc0bc09fd" class="bulleted-list"><li style="list-style-type:disc">Взаимодействовала с разработкой на всех этапах</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8159-83a4-dfb8404fdf2a" class=""><strong>Дизайн-система:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81ca-add0-e4ca7d85c2af" class="bulleted-list"><li style="list-style-type:disc">Разработала UI-kit для светлой и темной темы</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81fa-bb8f-e4ce02fd7c44" class="bulleted-list"><li style="list-style-type:disc">Упорядочила типографику, цвета, отступы и токены</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-816f-b854-f62ab2f00d99" class="bulleted-list"><li style="list-style-type:disc">Создала компоненты, описала их работу и состояния</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8177-99f2-fdfaa5da8c43" class="bulleted-list"><li style="list-style-type:disc">Подготовила анимации в Principle для отдельных элементов</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816f-a5bb-f7bc42965c46" class=""><strong>Гипотезы и тестирование:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="380365b4-a76d-813f-b940-dd9bde2096b5" class="bulleted-list"><li style="list-style-type:disc">Проверяла гипотезы через коридорные тестирования</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-813d-b49d-dc57c75eb868" class="bulleted-list"><li style="list-style-type:disc">Предложила механики для будущих исследований после запуска</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81fe-adc2-e5146bfb33db" class=""><strong>Дизайн-ревью: </strong><mark class="highlight-purple"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20380365b4a76d8172be10f5bef8932449.html">выстроила процесс</a></mark> и проводила ревью</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81bd-a0e3-dca7ca566bf9" style="width:25.000000000000057%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ea-91fc-df1642e730bc" class=""><strong>Команда</strong></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8007-b353-fd87d9535267" class="">UI/UX дизайнер</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-801b-87dd-e6510b4b291f" class="">2 frontend разработчика</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80e1-83b3-f6e69bade6dd" class="">2 backend разработчика</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80fd-bb8f-f87f45dbea8a" class="">Тестировщик</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8007-8393-f54ac47f5620" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81f7-97ec-daeca93fb95d"/></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-815c-b0cc-d86c55186241" class=""><mark class="highlight-default">Purrweb</mark><mark class="highlight-gray"> 1 год 1 месяц</mark></h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ad-98ef-cdb25ee3def1" class=""><mark class="highlight-gray">Студия разработки мобильных приложений и UI/UX дизайна из Омска</mark></p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8129-bb5d-e9056303d60e" class=""><strong>UI/UX дизайнер</strong></h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8118-890f-d75286f97bca" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-812d-9b6e-d2d3fbf78544" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-812a-b7fa-efc613f6f9da" class=""><mark class="highlight-gray">февраль 2022 → февраль 2023</mark></p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-817d-b72c-d569e2e791af" style="width:54.166666666666664%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8132-837a-ffe4198f3c5c" class=""><strong>Результаты и достижения</strong></p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81a4-ab4c-c23588eac803" class="bulleted-list"><li style="list-style-type:disc"><strong>Завершила и передала в разработку:</strong><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81e8-84ae-c376a8077214" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">LMS</mark> — платформа для подготовки к тестам и экзаменам</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81cf-a09d-cf983b7e34e8" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">AvasRide</mark> — суперапп для Мальдив (такси, доставка, оплата счетов и др.)</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b6-becd-c8932815ab67" class="bulleted-list"><li style="list-style-type:circle">Приложение для поиска зарядок для электрокаров</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-819c-b7e2-d019670b0abf" class="bulleted-list"><li style="list-style-type:circle">Приложение для горнолыжного спорта<div style="display:contents" dir="auto"><p id="380365b4-a76d-813d-89a9-eddea337ca69" class=""><mark class="highlight-gray">За 2 недели вместе с 2 дизайнерами, менеджером и аналитиком доработали идею заказчика и создали MVP</mark></p></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81eb-a5d7-d5cb5763e8e0" class="bulleted-list"><li style="list-style-type:disc">Разработала <strong>варфреймы</strong> для двух <strong>сложных десктопных сервисов:</strong><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81bf-97c2-f4ea1f2b53b6" class="bulleted-list"><li style="list-style-type:circle">Cloud-технологии (аренда серверов и т.п.)</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8186-9294-e36f7a126450" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-purple"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%84%D0%BB%D0%BE%D1%83%20%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20%D0%BE%20380365b4a76d81a8b097cc8d8fb05644.html">Vesna Tickets</a></mark> (админка для продажи билетов на концерты, 3 роли, ТЗ на 150+ страниц)</li></ul></div></li></ul></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d3-9c34-f74da743de77" style="width:24.999999999999986%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8151-9cba-cf358ed9d1aa" class=""><strong>Команда</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81de-9eef-e67edcf0b002" class=""><mark class="highlight-gray">Состав менялся от проекта к проекту. </mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e8-aa9e-c9d29b7e7afd" class="">Всегда были: </p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80cc-a049-cb7b0b0539bf" class="">UI/UX дизайнер</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8022-9295-cde55263d5c7" class="">Менеджер проекта </p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80ea-b1c0-fe7fc4604123" class="">Дизайн лид </p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8068-8ff6-c5921b1139ef" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8187-8601-dfd9352a21cd" class="">Также могли быть: </p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80c4-8c8a-ef6567df0bff" class="">UI/UX дизайнеры</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-809b-b09e-c4d63684f353" class="">Графические дизайнеры</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80c3-aad1-d95f34a6ab75" class="">Системные аналитики</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80b3-97ea-def6eb5ee286" class="">Frontend разработчики</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80df-8aca-d57a210e861f" class="">Backend разработчики</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81fe-a25f-c155c69c59e9" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8104-8253-dcbc5dd7577a"/></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-812e-916a-d4f64e8012fc" class=""><mark class="highlight-default">Growth Point</mark><mark class="highlight-gray"> 10 месяцев</mark></h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812b-b94e-dfe045d27779" class=""><mark class="highlight-gray">Веб-студия из Санкт-Петербурга</mark></p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81bf-9a69-dc821cc053fd" class=""><strong>UI/UX дизайнер</strong></h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-819b-8267-e214ebee54d6" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81da-a694-ed8c7582d35a" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e7-aee5-dc7278123b07" class=""><mark class="highlight-gray">апрель 2021 → январь 2022</mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816d-a5dd-d751b60316c7" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d1-b863-c9140f656124" style="width:54.166666666666664%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-816d-a2da-ff54ae64d318" class=""><strong>Результаты и достижения</strong></p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8180-bf93-f132b066c4eb" class="bulleted-list"><li style="list-style-type:disc"><strong>Создала и передала в разработку сайты для:</strong><div style="display:contents" dir="auto"><ul id="380365b4-a76d-814c-9c61-eccfc741393e" class="bulleted-list"><li style="list-style-type:circle">DPClo (производитель одежды на заказ) </li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8130-acfd-fed1d3d87cc5" class="bulleted-list"><li style="list-style-type:circle">строительной компании</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81bf-99ef-ea279b879217" class="bulleted-list"><li style="list-style-type:circle">веб-студии Growth Point</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8134-ba66-fe296331bc65" class="bulleted-list"><li style="list-style-type:disc">Разработала <strong>дизайн веб-сервиса</strong> NFT-аналитики</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-814d-b855-c2de91296a1c" class="bulleted-list"><li style="list-style-type:disc">Провела <strong>доработку</strong> и частичный <strong>редизайн веб-приложения</strong> анти-детект браузера, улучшив его UI-kit</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81be-b9fe-d7bd5e942bd9" class="bulleted-list"><li style="list-style-type:disc"><strong>Разработала концепт</strong> агрегатора для поиска интересных мест в путешествиях</li></ul></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-816c-8b5d-f868af3046e4" style="width:25.00000000000003%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e1-a158-eb048f62b032" class=""><strong>Команда</strong></p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80e2-a3f6-eb4ac6693a7b" class="">2 UI/UX дизайнера</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-80c9-a3cf-f5c9ab115c9d" class="">Менеджер проекта</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-808b-98e3-fe09f8feca28" class="">Frontend разработчик</p></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-8098-9e1c-ee4629434f93" class="">Backend разработчик</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b4-ae7b-c304944e8145" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-815c-99fd-d0bc7d8c1a92"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815d-bd1d-cdcccf33c504" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81bf-9fb5-f9922b8a547d" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="380365b4-a76d-81db-b238-e87e17f30ef9" class=""><strong>Обо мне</strong></h1></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8113-abfa-d394db4a517e" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-818a-a003-f7394a11700e" style="width:31.25%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8195-b02a-e2428a54717f" class="block-color-default">В свободное время я люблю вязать, играть в настолки с друзьями, готовить, смотреть глупенькие сериалы (вроде Ворониных) и играть в Minecraft.</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-814d-ae55-f357d29f910e" class="">А еще у меня есть дурашливая и любимая кошка Зина :)</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8111-af3d-f386113785a0" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8140-9afa-e93a85ee0eef" style="width:68.75%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81ed-9d2e-f785c9987af2" class="image"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%B7%D0%B8%D0%BD%D0%B0_%D0%BC%D0%B8%D0%BD%D0%B8.png"><img style="width:771.3541870117188px" src="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%B7%D0%B8%D0%BD%D0%B0_%D0%BC%D0%B8%D0%BD%D0%B8.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ea-b10d-c565feaea51c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81fd-aa1c-cc86795ec7c3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8198-b9c9-f7dbeccb1f84" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8115-a2a8-edeae7de10bf" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d0-b021-f70ba6b05c30" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8147-8691-cfa31b2ed525" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b8-bdcb-d192bf3dc8f2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818c-9a04-cb40ab055f45" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8158-82fe-fd579ae3a76d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81cc-935d-f2dbca978465" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8153-ac70-ca3ba81cce80" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81c7-a015-dcbbb426a3f8" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-816e-9f02-d3c79d56838f" class="block-color-gray toggle"><li><details open=""><summary>Вложенные страницы</summary><div style="display:contents" dir="ltr"><figure id="383365b4-a76d-80b5-a56a-dd4e7552c11a" class="link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%9A%D0%BE%D0%BD%D1%82%D1%83%D1%80%D0%B0%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D0%B9%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D1%83%20%D1%81%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%B3%D0%B0%D0%BC%D0%B8%20383365b4a76d80b5a56add4e7552c11a.html">Тестовое для Контура: организуй встречу с коллегами легко и удобно для всех</a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8105-a123-e58541aeab7e" class="link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%BA%20%D1%81%D0%BD%D1%8F%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8%20%D0%B7%D0%B0%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5%D0%B9%20%20380365b4a76d8105a123e58541aeab7e.html">Тестовое для Т-Банка: как снять деньги за границей — без стресса, с понятными решениями</a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81b4-88d6-ff7015dace67" class="block-color-default link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Ускорение создания вакансии с повышением удовлетворенности пользователя (CSI) и понижением стоимости привлечения клиентов (CAC)</a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-811e-9899-cfc5852f724b" class="link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20380365b4a76d811e9899cfc5852f724b.html">Структурирование дизайна: создание дизайн-системы</a></figure></div><div style="display:contents" dir="ltr"><figure id="f6d25b77-6d5c-42e2-a9f5-e6fb2dcada09" class="link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%20%D0%BE%D1%82%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D0%B8%20%D0%B4%D0%BE%20%20f6d25b776d5c42e2a9f5e6fb2dcada09.html">Создание приложения для знакомств: от концепции до передачи в разработку</a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81a8-b097-cc8d8fb05644" class="link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%84%D0%BB%D0%BE%D1%83%20%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20%D0%BE%20380365b4a76d81a8b097cc8d8fb05644.html">Проектирование флоу админа для билетного сервиса: от анализа 150-страничного ТЗ до готовых варфреймов</a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8172-be10-f5bef8932449" class="link-to-page"><a href="%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D1%8B%D1%81%D0%BE%D1%86%D0%BAa%D1%8F%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B8%20UI%20UX%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20380365b4a76d8172be10f5bef8932449.html">Оптимизация процесса дизайн-ревью</a></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="383365b4-a76d-808f-b4d0-f9dca91bdfa9" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

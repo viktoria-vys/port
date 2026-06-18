@@ -1,0 +1,824 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Ускорение создания вакансии с повышением удовлетворенности пользователя (CSI) и понижением стоимости привлечения клиентов (CAC)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="380365b4-a76d-81b4-88d6-ff7015dace67" class="page sans"><header><h1 class="page-title" dir="auto"><mark class="highlight-purple_background">Ускорение создания вакансии </mark>с <mark class="highlight-teal_background">повышением удовлетворенности пользователя</mark> (CSI) и <mark class="highlight-blue_background">понижением стоимости привлечения клиентов </mark>(CAC)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="380365b4-a76d-816b-b87d-d630b20f0622" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8166-aaa0-e34c95b6c9b2" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/uBest_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"><img style="width:1161.9879150390625px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/uBest_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-814a-9aca-dc173080d2ac" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8186-a7fb-fb8031085e0c" class="toggle"><li><details open=""><summary><strong>Навигация</strong></summary><div style="display:contents" dir="auto"><p id="380365b4-a76d-8119-ab8a-e655799b4892" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">О проекте</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8152-b9db-c54ef1241a71" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Проблемы</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f9-8c6b-e75f9f8bbbc9" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Цели редизайна</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815f-ac70-c87f7cad214b" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Моя роль и процесс</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e1-8820-e4c8588180d7" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Конкурентный анализ</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f7-853b-dd699d68f49b" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Исследование для выявления и подтверждения проблем</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e1-b973-e0682d8ce085" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Первичный дизайн</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-814e-9873-fff7558fadd5" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Исследование для проверки редизайна</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8139-ae93-c7ba60accffb" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Итерации дизайна</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d8-9fb6-ef4e5d931a54" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Финальный дизайн</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d9-a68d-fed37142fb3f" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Спецификация для разработки</a></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8126-9e82-da3cbdf3c971" class=""><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE%20380365b4a76d81b488d6ff7015dace67.html">Результаты и метрики</a></p></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d5-b32c-d6e4fef1cf73" class="">
+</p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8166-84e9-e89ebd70e2d1" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8167-9f21-c4ba601e180e" style="width:62.5%" class="column"><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-81f0-b2d9-ec572972495d" class="">О проекте</h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8169-a749-c91ee083b808" class=""><strong>uBest – это HR сервис для подбора сотрудников с помощью AI.</strong> ИИ анализирует вакансии и кандидатов для оптимального подбора. Сейчас проект запущен в ОАЭ, в будущем планируется расширение в другие страны. В uBest есть мобильное приложение для кандидатов и веб-сервис для компаний</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8119-9c1f-f905b6359489" style="width:37.49999999999999%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-813c-8e6f-fd5f92163ad4" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8120-b48c-db926d20c506" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f0-81d5-c9eb256cdfca" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-812d-a0ef-eb6ac2877f57" class=""><strong>Проблемы</strong></h2></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-818c-8d73-dc575d4ce113" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8112-97fa-c7f5208d5969" style="width:50%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8184-a78e-da23f9f30ef1" class=""><strong>Бизнес-проблемы</strong></h3></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8112-8527-e993d92a98de"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8127-b891-d8d15de3edff" class="">Пользователи отваливаются в процессе создания вакансии, что приводит к утечкам в воронке</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8177-96fe-c1722ba0e62d"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8113-afd7-d48fb1240499" class="">Высокая стоимость привлечения клиентов (CAC)</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8173-bd7f-dc4d815596b7"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8194-91c1-e3378bc1d3e1" class="">Низкий индекс удовлетворенности пользователей (CSI) </p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81a5-8a71-e9da2fb4a976"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-811a-9968-cc0083bc3769" style="width:50%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81e9-95a6-fb8bd2279f6d" class=""><strong>Причины (UX-проблемы)</strong></h3></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ee-82e2-dafc59442cae"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8154-bce3-dfa83e61b6dc" class="">Неинтуитивная структура формы (например, пользователи не понимают, какие поля обязательные)</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-816d-b154-e1906fee760e"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819e-9294-f6f6d3fd4fc6" class="">Сложности навигации между этапами процесса создания вакансии</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81f1-abbf-e53f49f88a3d"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e0-80bf-c084ff2b9492" class="">Запутанный процесс ревью, затрудняющий редактирование</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ea-a88a-cf36cffe2d58"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e3-94dd-c40c0904ed56" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b4-9688-d1b2253d8481" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-81bf-bb6d-f69bdf9a2f4e" class=""><strong>🔥  Цели редизайна</strong></h2></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81df-8b31-e7b88c12e812" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8128-9b02-c19d1ed84c7d" style="width:50.000000000000014%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81bd-83d9-f080ac24a666"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81fb-bee3-f60030814559" class="">Сделать навигацию и структуру формы интуитивно понятными</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8139-9b13-e1c2fb5a196c"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81a8-bff5-ca14f5ba928b" class="">Оптимизировать воронку создания вакансии для повышения конверсии, что должно снизить стоимость привлечения и повысить удовлетворенность пользователей</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8172-8456-cf1ab5d72ef9"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81eb-be79-e1f85507a00e" class="">Упростить процесс создания вакансии</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-811a-a75d-f6290422a560"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8107-8aa2-ecb7ecdf8815" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e9-808e-c3e9602280a3" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8179-a707-f0a8257aa2a1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817a-acd9-eca0ee761715" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-815c-8213-ef588eff158d" class=""><strong>Моя роль и процесс</strong></h2></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c2-a8f8-eb90c3c6a574" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8124-9e15-f84675c10654" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8181-bf35-ec62188745c1" class="">Я участвовала во всех этапах работы:</p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81c9-9f0b-cf431fdcd9e5" class="bulleted-list"><li style="list-style-type:disc"><strong>Выявление проблемы:</strong> Анализ текущего решения, целей бизнеса и пользовательских отзывов</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b7-b068-df720300c185" class="bulleted-list"><li style="list-style-type:disc"><strong>Поиск и валидация решения:</strong> Проведение интервью, юзабилити-тестов, генерация гипотез и создание прототипов</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8170-b881-db18c5c486c0" class="bulleted-list"><li style="list-style-type:disc"><strong>Подготовка к разработке:</strong> Доработка дизайна, спецификации для команды, согласование с продакт-менеджером</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8185-9aa9-cbf0fbe785eb" class="bulleted-list"><li style="list-style-type:disc"><strong>Дизайн-ревью и результаты:</strong> Проверка итоговой реализации, анализ эффективности изменений, планирование дальнейших шагов</li></ul></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-811f-91fb-d4d77eabd8ee" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8170-a560-de770eabb5dc" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-811b-b115-f1e6413930c6" class="">Команда<strong>:</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8186-964e-e0b638ffcb2b" class=""><mark class="highlight-default"><code>2 продуктовых дизайнера</code></mark><mark class="highlight-default"> </mark><mark class="highlight-default"><code>Менеджер продукта</code></mark><mark class="highlight-default"> </mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815a-90e8-f79f2f9b733b" class=""><mark class="highlight-default"><code>Дизайн лид (подключался периодически)</code></mark><mark class="highlight-default"> </mark><mark class="highlight-default"><code>3 frontend разработчика</code></mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819f-ac82-f4099768462c" class=""><mark class="highlight-default"><code>2 backend разработчика</code></mark><mark class="highlight-default"> </mark><mark class="highlight-default"><code>Тестировщик</code></mark></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817e-9870-c04590f97816" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-814d-b98e-cdcc4ed3e509" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8147-acff-e17df12a7bc8" class=""><strong>Конкурентный анализ</strong></h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81bd-8199-eb63acb91617" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8114-82f3-f5efa593da81" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D0%B5%D0%BD%D1%82%D1%8B.png"><img style="width:720px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D0%B5%D0%BD%D1%82%D1%8B.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81c0-ae5d-ebf5734b2b97" class="">
+</p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-813c-a1b3-ee12b1df2a73" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-810b-9ffc-d32b84909ece" style="width:50%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81e1-8f48-ca91e5092ff0" class=""><strong>Тренды</strong></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e2-9ec5-df9e4e636522" class="">Упрощение интерфейса, опциональное использование AI и шаблонов</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e5-88b5-c8b8d51a5c95" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-819e-b26a-c06737798269" class=""><strong>Идеи для редизайна</strong></h3></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-816f-a278-e102c2bb4f00" class="bulleted-list"><li style="list-style-type:disc">Добавить шаблоны и подсказки</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-813a-861d-d55ddd61cd0e" class="bulleted-list"><li style="list-style-type:disc">Упростить процесс создания через разумное разделение на этапы</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81f9-9d2f-c9d6c65fad10" class="bulleted-list"><li style="list-style-type:disc">Использовать AI для генерации текста вакансии</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81a8-8020-f9eec17acb9b" class="bulleted-list"><li style="list-style-type:disc">Добавить предпросмотр</li></ul></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e1-bbdb-ce17061b9244" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81e6-9bd7-fbd786b4f680" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-816c-a610-ebed735dab78" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%87%D0%BA%D0%B0.png"><img style="width:372.3671875px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%87%D0%BA%D0%B0.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8127-b978-fcf2585b759f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81a1-be67-f96abc619d48" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8154-9839-e9a101d2be5e" class=""><strong>Исследование для выявления и подтверждения проблем в текущем интерфейсе</strong></h2></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d0-9ad8-c6df623b0468" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8194-8a69-eb5492d53d7a" style="width:31.25%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8120-bbf6-cfdf80269baa" class=""><strong>Количество респондентов</strong></h3></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8110-8dd6-c7cd6ceda5a2" class="bulleted-list"><li style="list-style-type:disc">2 внутренних (сотрудники uBest)</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8182-80bc-caea47d2339e" class="bulleted-list"><li style="list-style-type:disc">5 внешних (найдены через тг каналы)</li></ul></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81b7-b865-e689dfc2de39" class=""><strong>Методы</strong></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81cd-807b-e23ebe1291f7" class="">Интервью и юзабилити-тесты с заданием — создать вакансию в текущем интерфейсе</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8157-81a6-e240d5c88f82" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e8-9440-c71ad070577d" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8163-a989-facd4862d9b2" style="width:68.75%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81ca-bb2e-fb6c72dbfb3f" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/Frame_1948754217.png"><img style="width:765.8507080078125px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/Frame_1948754217.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812c-930f-d1bef2258189" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8113-9184-cd8775ffb8e2" class=""><strong>Текущий интерфейс</strong></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815c-86a8-e0652de77d20" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8134-9617-d5bca1b7e221"><div class="source"><a href="https://vimeo.com/1062437704?share=copy">https://vimeo.com/1062437704?share=copy</a></div></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8100-95b3-f6576f3efe3b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8163-baea-ef028277b7fc" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-817d-8d83-ea45d4e4689d" class="">Гипотезы, которые подтвердились</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-812a-a1f6-e8b039e346cc" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81a4-a338-d99becd99866" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8117-a51a-e4436d1a16bc"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8184-a81e-f280339a42f7" class="">✅  Не считывается необязательность полей — изменение положения надписи или обозначение опциональности улучшит восприятие</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-819a-857e-ca2476423e95"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ee-9ec5-f0bbc054b1aa" class="">✅  Стрелочка &quot;назад&quot; рядом с заголовком вводит в заблуждение — ее удаление решит проблему</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8147-854e-c4f9e6b70834"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-819e-8987-c49c3d970e1e" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-815a-a755-ca1e8e9d6a6d"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819c-9742-cbd3173acfe8" class="">✅  Этап ревью неудобен для изменения информации — прямой переход к редактированию данных упростит процесс</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81b6-8c7e-fadc8ccd905e"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8191-95b1-c3a3f33bf60f" class="">✅  Поле для описания вакансии неудобное — добавление подсказок и текстового редактора решит проблему</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81a8-af74-e08e10f08731"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ee-81a8-d073c2fd2302" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8104-8ea6-daf0a44300da" class=""><strong>Гипотезы, которые не подтвердились</strong></h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8109-97d0-e2ab5371f388" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81cd-919c-c772ae320678" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81a7-b223-f350c6e4489f"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8161-86ac-e9c689cf6370" class="">❌ Информация на странице ревью сложно считывается — респонденты не испытывали трудностей, но после изменения структуры формы эта страница стала излишней</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8169-8b45-c423e9082ee7"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81e0-93cb-f8e9bccfd8cc" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8175-9404-ca45f3f19ee3" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8146-84d6-d7ee9976dcba" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81a9-994c-da2928f731ee" class=""><strong>Гипотезы, раскрытые по-новому</strong></h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8138-8399-d3b4ccc447c5" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81f8-9c8d-ea03dcf9ca19" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8111-9f71-fc0748a75737"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-810d-ab9d-d24e63f12348" class="">🤔  Этапы создания вакансии выглядят нелогично — необходимо разделить форму на более четкие этапы</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81df-96ed-ce137a934ca6"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8176-bca8-f94a414dec8b" class="">🤔  Поле для локации неудобное — карта не нужна, пользователям требуется только текстовое поле для адреса</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-818f-bba5-fc63bc618fe2"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81ee-9573-ec3af480b284" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-813b-b46b-c482970c5d2c"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81a2-9587-d13f8fd4f270" class="">🤔  Блок Required Experience вызывает много вопросов у пользователей — надо выделить его в отдельный этап с пояснениями</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81de-8219-f75ed97a78df"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f8-b743-ceadac9eee4f" class="">🤔  Большая часть пользователей предпочли бы чекбоксы/радиокнопки вместо чипсов</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8149-8fec-ce85c5bf595d"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8122-ad8b-d7bd15a13057" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-810e-b730-c918e85f84a3" class=""><strong>Job Stories</strong></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b3-9490-e6089bf759af" class=""><mark class="highlight-default"><strong>Инсайты</strong></mark><mark class="highlight-default"> про функционал, которого пользователям не хватает</mark></p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-816a-8d8b-dd3364f733b5" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8139-9e5e-fbf6a17dab1a" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8142-9bce-eeecc49003cb"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8127-9ea1-dc744858cb80" class=""><strong>💬  Черновики вакансий</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-810e-a94c-ea1fb603c88e" class="">Когда я создаю вакансию, я хочу сохранить ее в черновик, чтобы доработать в дальнейшем</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815c-8dda-cb2e6d5739f3" class=""><strong>Решение:</strong> добавить черновики</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816d-a259-dad14c6b6d7f" class=""><strong>Техническое ограничение:</strong> реализуем во втором этапе</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8157-ae49-c1168298dece"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8101-bf5b-f0959b35af5d" class=""><strong>💬  Предпросмотр вакансии</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818f-87f6-f56cd7ff592a" class="">Когда я создаю вакансию, я хочу видеть, как она будет выглядеть со стороны соискателей</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b1-ae24-d4db8ede8ce1" class=""><strong>Решение:</strong> вывести превью в веб в виде мобильной версии</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8146-8fc9-c6e154a27fe2" class=""><strong>Статус:</strong> реализуем во втором этапе</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8125-8447-d0b622e8f61c"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816f-a32c-fac9397a206e" class=""><strong>💬  Отложенная публикация вакансии</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-810a-a686-e5b8b7162c2b" class="">Когда я создаю вакансию, иногда я хочу выложить ее в конкретное время, чтобы больше подходящих кандидатов ее увидели</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8176-8431-cfa69a14f803" class=""><strong>Решение:</strong> реализовать функционал отложенной публикации</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ec-a463-d044fcb93c3f"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8188-a54e-d39485a623c8" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81e0-a6b7-cec03264b889"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812b-b798-d9e436f845b8" class=""><strong>💬  Опыт работы со скиллами</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e1-8e62-c37880d1af23" class="">Когда я указываю скиллы, не считаю обязательным указывать опыт, чтобы не потерять из-за этого подходящих кандидатов</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8147-a698-fedaf5cbeff2" class=""><strong>Решение:</strong> добавить опциональность</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8100-8739-f9b788ecafe7" class=""><strong>Техническое ограничение:</strong> система пока не позволяет это реализовать</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8111-b24a-fd386705154b"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8156-bb6d-d1ceac29721c" class=""><strong>💬  Контакты</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8168-bc1e-cc514d4ab66e" class="">Когда я публикую вакансию, я не хочу указывать личный номер и личный имейл, чтобы оставаться в рамках рабочего общения, которое я контролирую. Поэтому мне удобнее общаться внутри платформы или в мессенджерах</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8171-ba6e-eecfe20e94f6" class=""><strong>Решение:</strong> сделать поля с телефоном и имейлом необязательными и добавить мессенджеры</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81e6-873d-e49b1c72fee5"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81df-bdd2-c3c796015649" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8173-a8e1-dc9449d24b06" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-816e-a387-d3f9f2ff0706" class=""><strong>Сегменты пользователей</strong></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ab-bdd4-d39717433b2e" class="">На основе исследования мы выделили сегменты потенциальных пользователей:</p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81e7-ba31-cc282f1871f7" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81dd-84d3-fd5a6f3252b8" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81e3-8b5c-c4585f327dac"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81a0-9c50-db267d95f29c" class=""><strong>HR-ы внутри компании</strong> — регулярно работают с платформой</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8122-8a97-f920017dcadb"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ee-9203-e45b89e532b4" class=""><strong>HR-ы на фрилансе</strong> — работают на заказ, под конкретные задачи</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ca-9a0d-d230670f6bd0"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8148-b645-daa2dc9b1f50" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81cb-abf3-ffc3608a60ec"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-811c-bf5e-ec8d43d2a10e" class=""><strong>Владельцы малого бизнеса</strong> — самостоятельно занимаются подбором сотрудников</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81f4-b582-e821b6e54afe"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818f-a96c-dd984df98468" class=""><strong>Нерекрутеры, выполняющие задачи HR</strong> — сотрудники, которые временно занимаются подбором, например, тимлиды или нанимающие менеджеры</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8152-98c3-dac9945cc4b7"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8127-8a3e-e82d06854390" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81c0-a8ac-d2a309ff7067" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-814f-be8c-d3d22aa91658" class="">Пример фиксации данных и выводов исследования</h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81bb-b11c-f729c0115735" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-814d-bd18-df659f423799" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BC%D0%B0%D0%BA%D0%B5%D1%82_%D1%81_%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D0%BC%D0%B8_%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B8.png"><img style="width:2872px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BC%D0%B0%D0%BA%D0%B5%D1%82_%D1%81_%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D0%BC%D0%B8_%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B8.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81bf-8c46-c25b1e34ba2a" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8196-a80f-ddb697889eb0" class="">Первичный дизайн</h2></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8160-a686-e6cafae4b8fa" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-815a-8eae-f8ba883b5fc5" style="width:31.25%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8166-b7ce-e3488b4f9fac" class="">Основное изменение — мы пересмотрели структуру формы, сделав процесс заполнения линейным. Ранее навигация между шагами была неудобной, а процесс ревью сложным. Теперь все шаги находятся на одной странице, а боковая панель (Steps) фиксируется при скролле, что упрощает навигацию и проверку данных</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8167-81c4-cb6f3d7b62c1" class="">
+</p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="380365b4-a76d-81b7-ab49-c815650493c6"><div style="font-size:1.5em"><span class="icon">😉</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8159-8079-c7b1d7dbf861" class="">Это лишь ключевое улучшение — в финале покажу весь обновленный дизайн с учетом итераций!</p></div></div></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8144-b17d-ec143c29c635" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-811d-a9fb-e1cd904de809" style="width:68.75%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-811a-ab19-de648d5563d7" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%8B%D0%B8.png"><img style="width:2880px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%8B%D0%B8.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b2-916e-e4b633cd6c3f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812a-9478-db1c9c9e266e" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8115-8ab2-d44c653d12af" class="">Исследование для проверки редизайна</h2></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-817c-8d52-c3e28aebe5d0" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8193-9471-ffdf4d64bec9" style="width:31.25%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81c2-a2d3-d1c3d43eb49c" class=""><strong>Количество респондентов</strong></h3></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81b6-92c8-f1cf30f508a8" class="bulleted-list"><li style="list-style-type:disc">2 внутренних (сотрудники uBest)</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81f1-a580-c0313dc1496a" class="bulleted-list"><li style="list-style-type:disc">5 внешних (найдены через тг каналы)</li></ul></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8159-b645-fac71ba8165b" class=""><strong>Методы</strong></h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81be-8c15-dad606248e6a" class="">Интервью и юзабилити-тесты с заданием — создать вакансию в обновленном интерфейсе (прототип в Figma)</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81bc-802e-def32158e0ac" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8143-b260-fa19382c08e2" style="width:68.75%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81ae-91a4-d1de4616330a" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF_1.png"><img style="width:2826px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF_1.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8126-8556-e830a2fc325d" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF_2.png"><img style="width:2834px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF_2.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8122-b9e2-d3779b79065c" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8180-a68e-e93e5c49a71e" class="">Гипотезы, которые подтвердились</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8134-8a31-df396f2f61b2" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8118-928f-d2a115c16f1d" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8193-a670-fe63ea360756"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e7-968e-c9f18a581a4e" class="">✅  Пользователи поймут, какие поля обязательные, а какие нет</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8187-9b45-e05113b1ca76"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8156-910f-fe99f5266161" class="">✅  Пользователи не будут задаваться вопросом, почему этапы распределены так</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81c4-ba42-f25ecc9732ec"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8108-8efc-d1ad26b5a102" class="">✅  Поле для описания вакансии будет восприниматься проще</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-814d-8a50-ff9ab2a30db6"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81a1-90e5-e9dff3f491bd" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8151-8ddd-daebf8ce795b"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-810d-8b6e-d4f645f348dd" class="">✅  Пользователи поймут, сколько этапов осталось в форме</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8117-a147-d45e821af946"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ac-ad88-ed1f9ca94d5a" class="">✅  Пользователи поймут, как сделать отложенную публикацию</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-811a-9de9-e9e4ed08a60a"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8124-8030-f62b5eab20db" class="">✅  Предпросмотр вакансии повысит удобство</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ad-87d8-cae7207ad55b"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819c-89fe-e2abe2388ba5" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-818f-bf0e-cad141a9e393" class=""><strong>Гипотезы, которые не подтвердились</strong></h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8186-9e91-dc34ddb28485" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8148-a427-df48a0e04929" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81a4-a657-c54a77ffab91"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f0-9e53-cfdb10cd61bf" class="">❌  Пользователи поймут, что блоки &quot;Required experience&quot; и &quot;Screening questions&quot; необязательные</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-813c-8c9e-db834000bf76" class=""><strong>Решение:</strong> <mark class="highlight-default">сделать пометку &quot;Optional&quot; более заметной</mark></p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81a1-9867-d1eafd2224dd"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8199-b3e8-e7f7dbb9e77c" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8145-aba9-fbd19926b817"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816e-8743-dcbb91f60607" class="">❌  Пользователи поймут, для чего блок &quot;Required experience.&quot;</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f2-8a1f-c02e238ac762" class=""><strong>Решение:</strong> Добавила описание, но блок все еще вызывает вопросы. Его удаление обсуждается</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-818c-a76c-d90456bc6166"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8177-9861-f90403ec98c1" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8104-bd71-d3e61a49edf3" class="">Пример фиксации данных и выводов исследования</h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-813f-bd63-e47e538d3d4d" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8113-acd8-f6360b0bd9da" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BC%D0%B0%D0%BA%D0%B5%D1%82_%D1%81_%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D0%BC%D0%B8_%D0%BD%D0%BE%D0%B2%D1%8B%D0%B8.png"><img style="width:2880px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BC%D0%B0%D0%BA%D0%B5%D1%82_%D1%81_%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D0%BC%D0%B8_%D0%BD%D0%BE%D0%B2%D1%8B%D0%B8.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-813c-80ae-e4ba95cd0de7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817f-90d5-eafa8c490b16" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8131-a00b-cde7d993ca85" class="">Итерации дизайна</h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817b-a346-daf0700911b2" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81d9-baee-cc7368882ff2" class=""><mark class="highlight-default">Изменение структуры этапов формы</mark></h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-815d-8867-cdd6e56c010d" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8171-b952-e244fac4aed8" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d7-868e-cf3595978854" class=""><strong>До:</strong> респонденты не замечали надписи &quot;Optional info&quot; рядом с заголовкоми второго и третьего этапов и не понимали, что эти блоки необязательные для заполнения</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815d-97b6-e9cd6764bd3c" class="">В создании вакансии было 5 этапов:</p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81e1-aab4-e27ed38f855b" class="bulleted-list"><li style="list-style-type:disc">Основная информация</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81e2-a8f7-ed6b5257c4a6" class="bulleted-list"><li style="list-style-type:disc">Требуемый опыт</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-815b-bf1a-fc8d0ffb3b97" class="bulleted-list"><li style="list-style-type:disc">Скрининговые вопросы</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-818f-b4d3-faa2e9f9608d" class="bulleted-list"><li style="list-style-type:disc">Контакты</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8192-a4b9-e6c52db57483" class="bulleted-list"><li style="list-style-type:disc">Время публикации</li></ul></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81d1-a3fa-eebbe3c534cb" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%BE_1.png"><img style="width:556.9878540039062px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%BE_1.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81e8-894a-fb0da4c26a69" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%BE_2.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%BE_2.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81d2-a587-c2dd175ff5f0" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%BE_3.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%BE_3.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81b7-b724-cf97c8f7212b" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81af-b98a-e395da18d73e" class=""><strong>После:</strong> разделили информацию на 3 блока:</p></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-81ad-9da9-fadd9d1b1a05" class="bulleted-list"><li style="list-style-type:disc">Основная информация (основная информация и контакты)</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-8197-aef0-c6b01402756c" class="bulleted-list"><li style="list-style-type:disc">Дополнительная информация (требуемый опыт и скрининговые вопросы)</li></ul></div><div style="display:contents" dir="auto"><ul id="380365b4-a76d-811a-882c-f14c610e0694" class="bulleted-list"><li style="list-style-type:disc">Время публикации</li></ul></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81aa-ab4c-d610e6fe1adc" class="">Теперь ожидаем, что респонденты сразу будут понимать, что блоки из “Дополнительной информации” не обязательные к заполнению</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816b-a43d-e25394df7df6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d8-ad7c-ec60ada9d7d3" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-816b-b141-fdb314daa4cc" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_1.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_1.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8150-bc24-c6f23695b7c0" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_2.png"><img style="width:680.98095703125px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_2.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-817f-bc4d-fad5f54765b8" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_3.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_3.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ad-938c-cf882ed1ad76" class="">
+</p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-813e-bfe3-d8c769e7b2f0" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c9-92d3-fd9e9f66c75e" style="width:31.25%" class="column"><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81d0-85fc-c031b46e9f6c" class="">Добавление предпросмотра вакансии</h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8104-bdca-e2c2d79fa9f4" class="">После заполнения основной информации теперь появляется кнопка “Vacancy preview”, которая остается доступной до конца создания вакансии.</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e0-8a20-c29077827ea6" class="">Кнопка открывает страницу предпросмотра, где отображается мобильная версия вакансии с уже введенными данными. Пользователь может пролистать страницу и проверить оформление перед публикацией.</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8120-a5d9-d2ab733a9a65" style="width:68.75%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8125-a3bd-d700ae2ef677" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%BD.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%BD.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8197-b882-ec6a9b091212" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8131-89ee-d90d0fc234aa" class="">Этап 1. Базовая информация</h3></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8121-9009-d2cbfa7e55e3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818e-8a13-f3a1356eb242" class=""><strong>Заработная плата</strong></p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d5-b570-e4e6c8401399" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8122-a5ab-c4eb4a82fe65" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-811c-a99b-c82b6d48db5c" class=""><strong>До:</strong> респонденты спрашивали, как понять, зарплата до вычета налогов или после</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8107-adaf-e144e1447f3c" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/2_%25D0%25B4%25D0%25BE.png"><img style="width:620.6015625px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/2_%25D0%25B4%25D0%25BE.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812b-bbd7-c8120c9070ac" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-816f-9002-d7062fc1e8cf" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f8-963f-ea6fc5cd2acd" class=""><strong>После: </strong>добавлены радиокнопки для выбора &quot;зарплата до/после налогов&quot;</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-814e-b8ce-ff314820e170" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/2_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5.png"><img style="width:707.96875px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/2_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e5-a724-f11fe35b3fbf" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81c9-b000-cdd6a5b6fb61" class=""><strong>График работы</strong></p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81b6-ab65-f8751a318595" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-818e-89c3-d625334978e2" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e3-ac0a-f23e2be25169" class=""><strong>До:</strong> респонденты не понимали, что делать, если график работы 2 на 2 и т.п.</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8147-bd5a-ec05457b0f97" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/3_%25D0%25B4%25D0%25BE.png"><img style="width:707.984375px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/3_%25D0%25B4%25D0%25BE.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-811a-81f8-dbbcd2481643" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d8-94bc-c1a17d40a862" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81dc-afcf-ddec28a88a3b" class=""><strong>После:</strong> добавлена возможность не указывать фиксированные выходные</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-810a-a25d-d562a1defca4" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/3_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5.png"><img style="width:707.984375px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/3_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5.png"/></a><figcaption>дефолтное (активное) состояние</figcaption></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-819d-bc50-c94229e0e453" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/3_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5_%25D0%25B2%25D1%258B%25D0%25BA%25D0%25BB.png"><img style="width:707.9921875px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/3_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5_%25D0%25B2%25D1%258B%25D0%25BA%25D0%25BB.png"/></a><figcaption>неактивное состояние</figcaption></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8159-860b-fae5e544b2eb" class="">Сначала я предложила добавить блок с выбором графика работы (например, 2 на 2, 5 на 2), но после обсуждения с командой мы решили, что это усложнит разработку, так как затронет мобильное приложение. В итоге мы решили добавить в блок &quot;выходные&quot; возможность не выбирать фиксированные дни, так как они предполагают конкретный график, а при работе 2 на 2 выходные будут выпадать на разные дни недели.</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819e-a39e-e0bb6a4de540" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818a-9321-d8203360bd66" class=""><strong>Высшее образование</strong></p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c4-a192-d8a6ad2904b1" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8194-9533-db215ce20549" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8127-9276-c1fd3ef19540" class=""><strong>До:</strong> респонденты выбирали &quot;да&quot;, боясь, что ответ &quot;нет&quot; может привлечь маргинальных людей, если кандидаты увидят его. Но спокойно выбрали бы ответ “нет”, если бы понимали, что кандидаты его не увидят</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-817c-8970-c5fde0b6af9c" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-817b-976f-e7079e77cb1f" class=""><strong>После:</strong> добавила надпись, что ответ “нет” кандидаты не увидят</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f3-ad0f-edd44b5cd30b" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c2-a4a9-f5146babdeec" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8135-86ee-cc2985446298" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-812d-971d-d0224b0d6080" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/4_%25D0%25B4%25D0%25BE.png"><img style="width:707.96875px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/4_%25D0%25B4%25D0%25BE.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c4-85e9-f935e8f62e4f" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8192-be39-cceba2daaf88" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/4_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5.png"><img style="width:707.96875px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/4_%25D0%25BF%25D0%25BE%25D1%2581%25D0%25BB%25D0%25B5.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817e-a6e0-d3c3df7ef6be" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f5-ba5b-d112b455aa62" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-818c-8ba8-fa6614b45665" class="">Этап 3. Контрольные вопросы</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-818d-be25-dafb98671b43" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-811c-a937-d96d31a52b99" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ee-8444-c9d51fc92cc8" class=""><strong>До:</strong> респонденты ожидают текстовые ответы на свои вопросы, однако это будут видео</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-819b-8b71-c404ce2b6294" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/6_%25D0%25B4%25D0%25BE.png"><img style="width:707.9921875px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/6_%25D0%25B4%25D0%25BE.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81a0-8584-ce75b90dab62" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-810b-8301-d791c1d0be9d" class=""><strong>После: </strong>добавлена иконка видео-камеры и сделан акцент на словах “видео-ответы”</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8193-af7d-e85c51237b87" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/6_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5.png"><img style="width:556.9878540039062px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/6_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8176-9f40-de4f68853429" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8154-a2e5-eeb1edd7a29d" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8143-9fe0-fb72d6149ec6" class="">🔥  Финальный дизайн  🔥</h2></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-815b-9823-c60a3bdb77c6" class="">Этап 1. Основная информация (о вакансии)</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81d0-b559-c9ea91610892" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81b4-9e3d-fdd91fd61b72" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8112-a096-c5fba2a039e3" class=""><strong>До</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ca-8433-ec9067d74f58" class="">Было 4 отдельных этапа, разделенных по случайному принципу</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8171-8bad-d965ac474850" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_1.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_1.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81f3-99aa-c02d2fca8119" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_2.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_2.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8107-9a71-dccde6f55fa9" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_3.png"><img style="width:560.9722290039062px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_3.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8156-af3e-d979c41c6323" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_4.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_1_%D1%87%D0%B0%D1%81%D1%82%D1%8C_4.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-816e-a80f-d69d7c029543" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-817e-a4bd-e9f079cd7179" class=""><strong>После</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8160-a4ca-e41406af62c7" class="">Вся основная информация заполняется в рамках одного этапа</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8123-90f1-e08d87349808" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_1.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_1.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8172-a3f0-e186c70ba721" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-814c-b557-d2b2d556f342" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_2_%D0%BD.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_2_%D0%BD.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81af-ba76-cb02d6ae4fac" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81a4-964c-d4ad307bd8a5" class="">Этап 1. Основная информация (контакты)</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81e9-9345-dca8d245df52" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-812a-b39d-f48f18248bcf" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8124-b743-fbb083a58d89" class=""><strong>До</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8164-a056-d689619bf5d0" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_4.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_4.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-816c-b291-e1ccf76590d6" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81a2-9f60-ca4aee1cbc6e" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ef-b751-ea151a84789c" class=""><strong>После</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-817c-8736-fce7e3e8a9af" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D1%8B_%D0%BD.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D1%8B_%D0%BD.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b8-9f48-f139a8fd5918" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-811d-95c3-c08605e45701" class="">Этап 2. Дополнительно (требуемый опыт)</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81fb-a78c-f6ae70b14489" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81bd-93d7-ffcdab1aad13" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b9-8592-eaea98c2a128" class=""><strong>До</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-818b-89e6-e8e3dc76d6f4" class="">Блок был вместе с остальной информацией, но отделен визуально линией слева. Респонденты не понимали, о чем идет речь в блоке</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-818e-971e-cf39496b0480" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_2.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_2.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-811b-a3d7-d2c9fd2e0068" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-817f-87b8-ee368e94adbc" class=""><strong>После</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8113-a233-d262758e4097" class="">Вынесли в отдельный этап, добавили описание. Респондентов все еще смущает этот блок, его удаление вынесено на обсуждение</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81e2-95c0-f470b253cac4" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%B4%D0%BE%D0%BF_1_%D0%BD.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%B4%D0%BE%D0%BF_1_%D0%BD.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819c-a7ae-dd740badfe8f" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8157-8cff-c8fc8210d80d" class="">Этап 2. Дополнительно (скрининговые вопросы)</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-811a-9c38-f0150324bab6" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-814b-b6ca-d8615e95de9f" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81d7-a85a-e713278f8b52" class=""><strong>До</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81a7-96dd-c359469b82a1" class="">Не было визуальных указаний, что ответы будут в видео-формате</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8103-a718-ee9551bd74de" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_3.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_3.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81f1-b857-d29ff480b707" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8100-8f28-c58887bf0c1b" class=""><strong>После</strong></p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ae-9bf4-cee51660d5be" class="">Добавили акцент на видео-формат ответов</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8131-b137-db1e90dcc6e3" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%B4%D0%BE%D0%BF_2_%D0%BD.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%B4%D0%BE%D0%BF_2_%D0%BD.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8132-9229-cbd482721ddb" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-81b4-9eb9-d83b83aa8367" class="">Этап 3. Время публикации</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8109-8804-f4fabc57c388" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-813b-95fa-d0505d58cb52" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8122-a36f-f944d0364da8" class=""><strong>До</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8143-b4c4-ce21b245bf92" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8162-bdd0-ff20d8cc8174" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8183-b5d2-edcf9868fc1b" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-811b-8a78-c8416acf0563" class=""><strong>После</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8169-9acc-e73874738df2" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%BD.png"><img style="width:680.98095703125px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F_%D0%BD.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815d-ac23-e1c6b2fc4c61" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-810d-99be-c1abae0eb289" class="">Превью вакансии</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-811c-8bd7-fcffef533a64" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-814b-a490-da1d07668c2b" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-810b-9fa8-d5f3cda4dbe6" class=""><strong>До</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-813a-b73c-dc112749bbd2" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8195-924d-d6a4e5d88d05" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-81e9-b945-d4891f0053ff" class=""><strong>После</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8143-aa36-ead81ecdac74" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%BD%201.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%BD%201.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-817e-b3d1-fecb9a17ce3c" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-819a-8067-ef6e8aa3bac5" class="">Проверка перед публикацией</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8152-b088-f66f97e79104" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c2-a199-ccd91f958443" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8136-8ad2-c971058a3a3f" class=""><strong>До</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81f2-a98c-d4328e003b10" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_6_%D1%82%D0%B5%D0%BF%D0%B5%D1%80%D1%8C_%D0%BD%D0%B5%D1%82.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_6_%D1%82%D0%B5%D0%BF%D0%B5%D1%80%D1%8C_%D0%BD%D0%B5%D1%82.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8123-9511-c9fad393cfff" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8193-94ec-e9fed4bfb3b7" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-810b-a679-cc1578fe0d92" class=""><strong>После</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8116-b56f-e6d87c599dab" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_6.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_6.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8132-80d1-fd1986c4599d" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="380365b4-a76d-8154-8a53-ef172926e209" class="">Публикация</h3></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81a4-8bc1-c2438bfc6f4c" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c9-8784-d6f52b3b2e9d" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8188-b9fe-c59a82bc7508" class=""><strong>До</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81e6-9a49-e6f571a69e47" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_8.png"><img style="width:2560px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%B4%D0%BE_8.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81ee-9d7b-de6cfa0e0227" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="380365b4-a76d-8172-a80b-fc95f5a2e1ca" class=""><strong>После</strong></p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8133-bbbc-d5584501f746" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_8.png"><img style="width:560.98095703125px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_8.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8161-8ab6-ebb35991c73b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8140-9282-f83e4c83b420" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8195-bd1a-f0ecbd54d738" class=""><mark class="highlight-default">Спецификация для разработки</mark></h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8145-9d00-c84e94f34b08" class="">Некоторые компоненты имеют спецификации в файле дизайн-системы — в таких случаях я добавляю ссылки или указываю, где искать стейты</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-812e-9772-f63efb5b0394" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8157-a58b-c2fd99cd9e02" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D0%BF%D0%B5%D0%BA%D0%B0.png"><img style="width:12454px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D0%BF%D0%B5%D0%BA%D0%B0.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-81d7-a5e1-f5129ff96c78" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D0%BF%D0%B5%D0%BA%D0%B0_1.png"><img style="width:6628px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D0%BF%D0%B5%D0%BA%D0%B0_1.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="380365b4-a76d-8160-b583-dbbac47e3016" class="image"><a href="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D0%BF%D0%B5%D0%BA%D0%B0_2.png"><img style="width:1409.982666015625px" src="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D1%81%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC%20%D1%83%D0%B4%D0%BE%D0%B2%D0%BB%D0%B5%D1%82%D0%B2%D0%BE/%D1%81%D0%BF%D0%B5%D0%BA%D0%B0_2.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-815a-befe-e9af37becd2b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-8137-96d6-e821d5725ddf" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8124-b834-d1f223510572" class="">Результаты и метрики</h2></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-811c-afd8-e844e514c62e" class="">На основе проведенных исследований мы ожидаем:</p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81c3-85ea-ff0f196bd265" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8147-b8c9-f779f250eaef" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8103-a62c-c18a27bfee84"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-810b-98e1-f1717a114422" class="">⬆️  <strong>Рост конверсии создания вакансии для новых клиентов<br/></strong>Больше компаний сразу увидят ценность сервиса и оформят подписку, уменьшая стоимость привлечения новых клиентов (CAC)</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81a4-a821-d06dd16bab27"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81ed-b1e8-d02e80b65392" class="">⬇️  <strong>Уменьшение времени создания вакансии<br/></strong>Пользователи быстрее завершают процесс, что снижает стоимость привлечения клиента и повышает общий объём публикаций</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-81ca-a458-f48ab2edd1f3"/></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81b5-893f-ff26f87bb64d" style="width:50%" class="column"><div style="display:contents" dir="auto"><hr id="380365b4-a76d-810f-b544-dd8795c2192a"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f7-a38d-dd9d9d6f2d3f" class="">⬆️  <strong>Рост конверсии создания вакансии для существующих клиентов<br/></strong>Постоянные пользователи активнее публикуют вакансии, укрепляя лояльность и снижая отток</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8182-bf9b-e8aaf41f3a7d"/></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81c2-8b3d-d13261fe320c" class="">⬆️  <strong>Повышение индекса удовлетворённости клиентов (CSI)<br/></strong>Довольные пользователи чаще возвращаются и рекомендуют сервис, что улучшает удержание и снижает расходы на привлечение новых клиентов</p></div><div style="display:contents" dir="auto"><hr id="380365b4-a76d-8152-9b5d-d134b4715c26"/></div></div></div></div></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81f1-b58a-cceda3a6cb69" class="">Следующий шаг – проведение A/B-теста нового дизайна</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-81b0-b659-e50c6ad7921c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="380365b4-a76d-819c-be96-d8b403331649" class="">
+</p></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-8162-8940-e4663062dd4c" class="column-list"><div style="display:contents" dir="auto"><div id="380365b4-a76d-8164-98e1-e753487d8c83" style="width:50%" class="column"><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-8151-8667-c1050bb4256f" class=""><a href="https://app.notion.com/p/LMS-380365b4a76d812c9499d315d0b2738d?pvs=21">←  </a><a href="%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%BA%20%D1%81%D0%BD%D1%8F%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8%20%D0%B7%D0%B0%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5%D0%B9%20%20380365b4a76d8105a123e58541aeab7e.html">Тестовое для Т-Банка: как снять деньги за границей — без стресса, с понятными решениями</a></h2></div></div></div><div style="display:contents" dir="auto"><div id="380365b4-a76d-81b7-9496-dd98a45dd9f8" style="width:50.000000000000014%" class="column"><div style="display:contents" dir="auto"><h2 id="380365b4-a76d-81b1-b125-f7f605305749" class=""><a href="%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20380365b4a76d811e9899cfc5852f724b.html">Структурирование дизайна: создание дизайн-системы  →</a></h2></div></div></div></div></div><div style="display:contents" dir="auto"><p id="381365b4-a76d-80b0-8e29-cee9f1e84c4e" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
